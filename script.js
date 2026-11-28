@@ -33,3 +33,14 @@ for (let i = 0; i < flakeCount; i++) {
   flake.style.animationDelay = -(Math.random() * 16) + "s";
   snowLayer.appendChild(flake);
 }
+
+const bulbs = document.querySelector(".bulbs");
+const bulbCount = 44;
+
+for (let i = 0; i < bulbCount; i++) {
+  const bulb = document.createElement("span");
+  bulb.className = "bulb " + (i % 2 === 0 ? "red" : "green");
+  bulb.style.left = ((i + 0.5) / bulbCount) * 100 + "%";
+  bulb.style.animationDelay = (i % 5) * 0.32 + "s";
+  bulbs.appendChild(bulb);
+}
