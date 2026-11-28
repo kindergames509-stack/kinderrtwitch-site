@@ -1,13 +1,18 @@
 :root {
-  --bg: #0e0e13;
-  --bg-soft: #16161e;
-  --card: #1c1c26;
-  --card-border: #2a2a38;
-  --text: #efeff4;
-  --text-dim: #9b9bab;
-  --accent: #9147ff;
-  --accent-soft: rgba(145, 71, 255, 0.15);
-  --danger: #ff6b6b;
+  --bg: #0d1b2e;
+  --bg-soft: #13294b;
+  --card: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --text: #f4f8ff;
+  --text-dim: #aebcd4;
+  --red: #e63946;
+  --red-dark: #c1121f;
+  --green: #2a9d5c;
+  --green-bright: #3ec46d;
+  --gold: #ffd166;
+  --accent: var(--red);
+  --accent-soft: rgba(230, 57, 70, 0.18);
+  --danger: #ffb4a2;
   --radius: 14px;
 }
 
@@ -22,14 +27,15 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: linear-gradient(180deg, #0d1b2e 0%, #122743 45%, #17355c 100%);
   color: var(--text);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
-  color: #b18aff;
+  color: var(--gold);
   text-decoration: none;
 }
 
@@ -37,13 +43,44 @@ a:hover {
   text-decoration: underline;
 }
 
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -5vh;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation: snow-fall linear infinite;
+  user-select: none;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-5vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift, 20px)) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(14, 14, 19, 0.92);
+  background: rgba(13, 27, 46, 0.9);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--card-border);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--red) 0 33%, #fff 33% 66%, var(--green) 66% 100%) 1;
 }
 
 .nav {
@@ -64,7 +101,7 @@ a:hover {
 }
 
 .brand span {
-  color: var(--accent);
+  color: var(--red);
 }
 
 .nav-links {
@@ -80,7 +117,7 @@ a:hover {
 }
 
 .nav-links a:hover {
-  color: var(--text);
+  color: var(--gold);
   text-decoration: none;
 }
 
@@ -102,11 +139,12 @@ a:hover {
 }
 
 .hero {
+  position: relative;
   text-align: center;
   padding: 110px 20px 90px;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(145, 71, 255, 0.22), transparent 70%),
-    var(--bg);
+    radial-gradient(ellipse 60% 55% at 50% 0%, rgba(230, 57, 70, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(42, 157, 92, 0.16), transparent 70%);
 }
 
 .hero-welcome {
@@ -118,10 +156,15 @@ a:hover {
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4rem);
   margin: 8px 0 16px;
+  background: linear-gradient(90deg, var(--red) 0%, #ff8fa3 45%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
 }
 
 .accent {
-  color: var(--accent);
+  color: inherit;
 }
 
 .hero-tagline {
@@ -129,6 +172,13 @@ a:hover {
   font-size: 1.3rem;
   font-style: italic;
   margin-bottom: 28px;
+}
+
+.hero-tree {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 4px 12px rgba(62, 196, 109, 0.45));
 }
 
 .hero-actions {
@@ -152,14 +202,30 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
   color: #fff;
+  box-shadow: 0 6px 18px rgba(230, 57, 70, 0.35);
 }
 
 .btn-ghost {
   color: var(--text);
   border: 1px solid var(--card-border);
-  background: var(--bg-soft);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.candy-divider {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red) 0 18px,
+    #fff 18px 36px
+  );
+  opacity: 0.85;
+  transform: translateY(-40px);
+  width: calc(100% - 40px);
 }
 
 .section {
@@ -171,6 +237,10 @@ a:hover {
 .section h2 {
   font-size: 1.9rem;
   margin-bottom: 20px;
+}
+
+.section h2::before {
+  content: "🎄 ";
 }
 
 .subheading {
@@ -189,6 +259,7 @@ a:hover {
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 24px;
+  backdrop-filter: blur(4px);
 }
 
 .grid {
@@ -208,7 +279,7 @@ a:hover {
 .social-card:hover {
   text-decoration: none;
   transform: translateY(-3px);
-  border-color: var(--accent);
+  border-color: var(--green-bright);
 }
 
 .social-card h3 {
@@ -229,8 +300,8 @@ a:hover {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: rgba(62, 196, 109, 0.16);
+  color: var(--green-bright);
   font-size: 1rem;
 }
 
@@ -253,7 +324,7 @@ a:hover {
 }
 
 .schedule-table th {
-  color: var(--text-dim);
+  color: var(--gold);
   width: 45%;
 }
 
@@ -276,15 +347,23 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: repeating-linear-gradient(
-    45deg,
-    var(--card),
-    var(--card) 12px,
-    var(--bg-soft) 12px,
-    var(--bg-soft) 24px
-  );
-  border: 1px dashed var(--card-border);
+  flex-direction: column;
+  gap: 6px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 209, 102, 0.12), transparent 65%),
+    rgba(255, 255, 255, 0.04);
+  border: 2px dashed rgba(230, 57, 70, 0.5);
   border-radius: var(--radius);
+  transition: transform 0.15s ease;
+}
+
+.placeholder:hover {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.placeholder::before {
+  content: "🎁";
+  font-size: 2rem;
 }
 
 .placeholder figcaption {
@@ -293,12 +372,19 @@ a:hover {
 }
 
 .site-footer {
-  border-top: 1px solid var(--card-border);
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--red) 0 33%, #fff 33% 66%, var(--green) 66% 100%) 1;
   margin-top: 60px;
   padding: 28px 20px;
   text-align: center;
   color: var(--text-dim);
   font-size: 0.9rem;
+}
+
+.footer-greeting {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
 }
 
 .footer-links a {
@@ -318,7 +404,7 @@ a:hover {
     flex-direction: column;
     gap: 0;
     background: var(--bg-soft);
-    border-bottom: 1px solid var(--card-border);
+    border-bottom: 2px solid var(--green);
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.25s ease;
@@ -335,5 +421,19 @@ a:hover {
 
   .hero {
     padding: 80px 20px 60px;
+  }
+
+  .candy-divider {
+    transform: translateY(-28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
