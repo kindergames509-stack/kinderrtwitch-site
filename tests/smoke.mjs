@@ -70,7 +70,12 @@ function runPage(page) {
         check("snowflakes spawned", d.querySelectorAll(".snowflake").length === 70, d.querySelectorAll(".snowflake").length + "/70");
         check("lights spawned", d.querySelectorAll(".bulb").length === 44, d.querySelectorAll(".bulb").length + "/44");
         check("music preview visible", !d.getElementById("prestream-music").hidden);
-        check("countdown hidden when idle", d.getElementById("countdown").hidden);
+        const idle = script.includes("const NEXT_STREAM = null");
+        check(
+          idle ? "countdown hidden when idle" : "countdown visible when scheduled",
+          idle ? d.getElementById("countdown").hidden : !d.getElementById("countdown").hidden,
+          (d.getElementById("countdown-text").textContent || "").trim()
+        );
         const reveals = d.querySelectorAll(".reveal");
         const visible = d.querySelectorAll(".reveal.visible");
         check("sections revealed", visible.length === reveals.length, visible.length + "/" + reveals.length);
