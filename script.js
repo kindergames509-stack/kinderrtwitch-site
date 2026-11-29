@@ -1,9 +1,9 @@
+const toggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelector(".nav-links");
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
-
-const toggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelector(".nav-links");
 
 toggle.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
@@ -48,3 +48,139 @@ for (let i = 0; i < bulbCount; i++) {
   bulb.style.animationDelay = (i % 5) * 0.32 + "s";
   bulbs.appendChild(bulb);
 }
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const trailLayer = document.createElement("div");
+trailLayer.className = "cursor-trail";
+trailLayer.setAttribute("aria-hidden", "true");
+document.body.appendChild(trailLayer);
+
+let lastTrail = 0;
+
+function spawnTrailFlake(x, y) {
+  const now = performance.now();
+  if (now - lastTrail < 60 || trailLayer.childElementCount > 40) return;
+  lastTrail = now;
+  const flake = document.createElement("span");
+  flake.className = "trail-flake";
+  flake.textContent = flakeChars[Math.floor(Math.random() * 3)];
+  flake.style.left = x + "px";
+  flake.style.top = y + "px";
+  flake.style.fontSize = 9 + Math.random() * 9 + "px";
+  flake.style.setProperty("--drift", (Math.random() * 40 - 20) + "px");
+  trailLayer.appendChild(flake);
+  setTimeout(() => flake.remove(), 1000);
+}
+
+if (!reduceMotion) {
+  window.addEventListener("mousemove", (e) => spawnTrailFlake(e.clientX, e.clientY), { passive: true });
+  window.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    if (touch) spawnTrailFlake(touch.clientX, touch.clientY);
+  }, { passive: true });
+}
+
+const NEXT_STREAM = null;
+
+const countdownText = document.getElementById("countdown-text");
+
+if (countdownText) {
+  if (!NEXT_STREAM) {
+    countdownText.textContent = "Next stream: TBA — check the schedule below!";
+  } else {
+    const LIVE_GRACE_MS = 3 * 60 * 60 * 1000;
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function tickCountdown() {
+      const diff = new Date(NEXT_STREAM).getTime() - Date.now();
+      if (diff <= 0 && diff > -LIVE_GRACE_MS) {
+        countdownText.innerHTML = "🔴 I'M LIVE RIGHT NOW — go watch!";
+        return;
+      }
+      if (diff <= 0) {
+        countdownText.textContent = "Stream has ended — see you next time!";
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor(diff / 3600000) % 24;
+      const mins = Math.floor(diff / 60000) % 60;
+      const secs = Math.floor(diff / 1000) % 60;
+      countdownText.textContent =
+        "🔴 Going live in " +
+        (days > 0 ? days + "d " : "") +
+        pad(hours) + "h " + pad(mins) + "m " + pad(secs) + "s";
+    }
+
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+  }
+}
+
+const jingleBtn = document.getElementById("jingle");
+let jingleOn = false;
+let audioCtx = null;
+let masterGain = null;
+let loopTimer = null;
+
+const MELODY = [
+  [659.25, 1], [659.25, 1], [659.25, 2],
+  [659.25, 1], [659.25, 1], [659.25, 2],
+  [659.25, 1], [783.99, 1], [523.25, 1], [587.33, 1], [659.25, 4],
+  [698.46, 1], [698.46, 1], [698.46, 1], [698.46, 1],
+  [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 2],
+  [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2]
+];
+const BEAT = 0.22;
+
+function playNote(freq, start, dur) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur * BEAT * 0.95);
+  osc.connect(gain).connect(masterGain);
+  osc.start(start);
+  osc.stop(start + dur * BEAT);
+}
+
+function scheduleLoop() {
+  if (!jingleOn || !audioCtx) return;
+  let t = audioCtx.currentTime + 0.05;
+  const t0 = t;
+  for (const [freq, dur] of MELODY) {
+    playNote(freq, t, dur);
+    t += dur * BEAT;
+  }
+  const loopMs = (t - t0) * 1000;
+  loopTimer = setTimeout(scheduleLoop, loopMs - 100);
+}
+
+jingleBtn.addEventListener("click", () => {
+  jingleOn = !jingleOn;
+  jingleBtn.textContent = jingleOn ? "🔔" : "🔕";
+  jingleBtn.setAttribute("aria-pressed", String(jingleOn));
+
+  if (jingleOn) {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 1;
+      masterGain.connect(audioCtx.destination);
+    }
+    audioCtx.resume();
+    scheduleLoop();
+  } else {
+    clearTimeout(loopTimer);
+    if (audioCtx) {
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+      const ctx = audioCtx;
+      setTimeout(() => ctx.close().catch(() => {}), 150);
+      audioCtx = null;
+      masterGain = null;
+    }
+  }
+});
