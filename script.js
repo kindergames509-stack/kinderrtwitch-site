@@ -87,7 +87,7 @@ const countdownText = document.getElementById("countdown-text");
 
 if (countdownText) {
   if (!NEXT_STREAM) {
-    countdownText.textContent = "Next stream: TBA — check the schedule below!";
+    countdownText.textContent = ".............";
   } else {
     const LIVE_GRACE_MS = 3 * 60 * 60 * 1000;
     const pad = (n) => String(n).padStart(2, "0");
