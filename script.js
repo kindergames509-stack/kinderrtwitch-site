@@ -120,12 +120,39 @@ if (!reduceMotion) {
 }
 
 const NEXT_STREAM = null;
+const PLAYLIST_ID = "PLGrESoBDleEY";
+
+let userInteracted = false;
+["pointerdown", "keydown", "touchstart"].forEach((evt) =>
+  window.addEventListener(evt, () => { userInteracted = true; }, { passive: true })
+);
+
+const musicWrap = document.getElementById("prestream-music");
+const musicBtn = document.getElementById("music-play");
+const musicFrame = document.getElementById("music-frame");
+
+function loadPlaylistPlayer() {
+  if (!musicFrame.hidden) return;
+  musicBtn.hidden = true;
+  musicFrame.hidden = false;
+  const iframe = document.createElement("iframe");
+  iframe.src = "https://www.youtube.com/embed/videoseries?list=" + PLAYLIST_ID + "&autoplay=1";
+  iframe.title = "Pre-show music playlist";
+  iframe.allow = "autoplay; encrypted-media";
+  iframe.allowFullscreen = true;
+  musicFrame.appendChild(iframe);
+}
+
+if (musicBtn) {
+  musicBtn.addEventListener("click", loadPlaylistPlayer);
+}
 
 const countdownText = document.getElementById("countdown-text");
 
 if (countdownText) {
   if (!NEXT_STREAM) {
     countdownText.textContent = ".............";
+    if (musicWrap) musicWrap.hidden = true;
   } else {
     const LIVE_GRACE_MS = 3 * 60 * 60 * 1000;
     const pad = (n) => String(n).padStart(2, "0");
@@ -134,6 +161,10 @@ if (countdownText) {
       const diff = new Date(NEXT_STREAM).getTime() - Date.now();
       if (diff <= 0 && diff > -LIVE_GRACE_MS) {
         countdownText.innerHTML = "🔴 I'M LIVE RIGHT NOW — go watch!";
+        if (musicWrap) {
+          musicWrap.hidden = false;
+          if (userInteracted) loadPlaylistPlayer();
+        }
         return;
       }
       if (diff <= 0) {
@@ -148,6 +179,7 @@ if (countdownText) {
         "🔴 Going live in " +
         (days > 0 ? days + "d " : "") +
         pad(hours) + "h " + pad(mins) + "m " + pad(secs) + "s";
+      if (musicWrap) musicWrap.hidden = false;
     }
 
     tickCountdown();
