@@ -29,12 +29,12 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v14 — all systems running ✅";
+  versionStamp.textContent = "site v15 — all systems running ✅";
 }
 
 window.addEventListener("error", (event) => {
   if (versionStamp) {
-    versionStamp.textContent = "site v14 — ERROR: " + event.message + " (line " + event.lineno + ")";
+    versionStamp.textContent = "site v15 — ERROR: " + event.message + " (line " + event.lineno + ")";
   }
 });
 
@@ -43,7 +43,7 @@ function safeRun(name, fn) {
     fn();
   } catch (err) {
     if (versionStamp) {
-      versionStamp.textContent = "site v14 — " + name + " failed: " + err.message;
+      versionStamp.textContent = "site v15 — " + name + " failed: " + err.message;
     }
   }
 }
@@ -58,21 +58,6 @@ function flashOverlay(text) {
 
 const toggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js")
-    .then((reg) => reg.update().catch(() => {}))
-    .catch(() => {});
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    let reloaded = false;
-    try {
-      reloaded = !!sessionStorage.getItem("sw-reloaded");
-      sessionStorage.setItem("sw-reloaded", "1");
-    } catch (err) {}
-    if (reloaded) return;
-    location.reload();
-  });
-}
 
 const effectsBtn = document.getElementById("effects-toggle");
 
@@ -356,4 +341,21 @@ if (jingleBtn) jingleBtn.addEventListener("click", () => {
     }
   }
 });
+});
+
+safeRun("serviceworker", () => {
+  if ("serviceWorker" in navigator && navigator.serviceWorker && navigator.serviceWorker.register) {
+    navigator.serviceWorker.register("sw.js")
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      let reloaded = false;
+      try {
+        reloaded = !!sessionStorage.getItem("sw-reloaded");
+        sessionStorage.setItem("sw-reloaded", "1");
+      } catch (err) {}
+      if (reloaded) return;
+      location.reload();
+    });
+  }
 });
