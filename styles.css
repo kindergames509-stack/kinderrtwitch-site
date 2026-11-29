@@ -383,6 +383,79 @@ a:hover {
   50% { transform: scale(1.35); opacity: 0.6; }
 }
 
+.effects-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 20;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.effects-btn:hover {
+  transform: scale(1.06);
+}
+
+body.fx-off .snowflake,
+body.fx-off .trail-flake,
+body.fx-off .bulb,
+body.fx-off .aurora::before,
+body.fx-off .aurora::after,
+body.fx-off .live-dot,
+body.fx-off .card::after {
+  display: none;
+}
+
+body.fx-off .hero h1,
+body.fx-off .btn-primary,
+body.fx-off .reveal {
+  animation: none;
+}
+
+body.fx-off .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+body.fx-off .aurora::before,
+body.fx-off .aurora::after {
+  display: block;
+  opacity: 0.07;
+  animation: none;
+}
+
+body.fx-off .card,
+body.fx-off .site-header,
+body.fx-off .jingle-btn,
+body.fx-off .effects-btn {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(22, 41, 66, 0.92);
+}
+
+body.fx-off .card {
+  background: rgba(22, 41, 66, 0.92);
+}
+
+body.fx-off .social-icon,
+body.fx-off .placeholder {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .jingle-btn {
   position: fixed;
   bottom: 20px;

@@ -5,6 +5,26 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
+const effectsBtn = document.getElementById("effects-toggle");
+
+function applyEffects(on) {
+  document.body.classList.toggle("fx-off", !on);
+  if (effectsBtn) {
+    effectsBtn.textContent = on ? "✨ Turn off effects" : "❄ Effects are off";
+  }
+}
+
+let effectsOn = localStorage.getItem("effects") !== "off";
+applyEffects(effectsOn);
+
+if (effectsBtn) {
+  effectsBtn.addEventListener("click", () => {
+    effectsOn = !effectsOn;
+    localStorage.setItem("effects", effectsOn ? "on" : "off");
+    applyEffects(effectsOn);
+  });
+}
+
 toggle.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(open));
@@ -66,7 +86,7 @@ for (let i = 0; i < bulbCount; i++) {
   bulbs.appendChild(bulb);
 }
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("effects") === "off";
 
 const trailLayer = document.createElement("div");
 trailLayer.className = "cursor-trail";
@@ -76,6 +96,7 @@ document.body.appendChild(trailLayer);
 let lastTrail = 0;
 
 function spawnTrailFlake(x, y) {
+  if (document.body.classList.contains("fx-off")) return;
   const now = performance.now();
   if (now - lastTrail < 60 || trailLayer.childElementCount > 40) return;
   lastTrail = now;
