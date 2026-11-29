@@ -1,4 +1,18 @@
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("effects") === "off";
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (err) {
+    return null;
+  }
+}
+
+function safeSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (err) {}
+}
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || safeGet("effects") === "off";
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
@@ -13,8 +27,12 @@ if ("serviceWorker" in navigator) {
     .then((reg) => reg.update().catch(() => {}))
     .catch(() => {});
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (sessionStorage.getItem("sw-reloaded")) return;
-    sessionStorage.setItem("sw-reloaded", "1");
+    let reloaded = false;
+    try {
+      reloaded = !!sessionStorage.getItem("sw-reloaded");
+      sessionStorage.setItem("sw-reloaded", "1");
+    } catch (err) {}
+    if (reloaded) return;
     location.reload();
   });
 }
@@ -28,13 +46,14 @@ function applyEffects(on) {
   }
 }
 
-let effectsOn = localStorage.getItem("effects") !== "off";
+let effectsOn = safeGet("effects") !== "off";
 applyEffects(effectsOn);
 
 if (effectsBtn) {
   effectsBtn.addEventListener("click", () => {
     effectsOn = !effectsOn;
-    localStorage.setItem("effects", effectsOn ? "on" : "off");
+    safeSet("effects", effectsOn ? "on" : "off");
+    applyEffects(effectsOn);
     location.reload();
   });
 }
@@ -76,7 +95,7 @@ const snowLayer = document.getElementById("snow");
 const flakeChars = ["❄", "❅", "❆", "•"];
 const flakeCount = 70;
 
-for (let i = 0; i < flakeCount; i++) {
+if (!reduceMotion) for (let i = 0; i < flakeCount; i++) {
   const flake = document.createElement("span");
   flake.className = "snowflake";
   flake.textContent = flakeChars[Math.floor(Math.random() * flakeChars.length)];
@@ -92,7 +111,7 @@ for (let i = 0; i < flakeCount; i++) {
 const bulbs = document.querySelector(".bulbs");
 const bulbCount = 44;
 
-for (let i = 0; i < bulbCount; i++) {
+if (!reduceMotion) for (let i = 0; i < bulbCount; i++) {
   const bulb = document.createElement("span");
   bulb.className = "bulb " + (i % 2 === 0 ? "red" : "green");
   bulb.style.left = ((i + 0.5) / bulbCount) * 100 + "%";
