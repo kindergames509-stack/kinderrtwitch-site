@@ -1,7 +1,7 @@
 {
-  "name": "Kinderr Twitch Web",
-  "short_name": "KinderTwitch",
-  "description": "Kinder Twitch's website — socials, stream schedule, funny clips and updates.",
+  "name": "KinderGames — Live Updates",
+  "short_name": "KinderGames",
+  "description": "Live updates from the streamer KinderGames — stream schedule, socials, funny clips and news.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

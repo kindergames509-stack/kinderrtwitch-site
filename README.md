@@ -1,8 +1,8 @@
-# Kinderr Twitch Web 🎄
+# KinderGames — Live Updates 🎄
 
 ![Status](https://img.shields.io/badge/status-live-3ec46d) ![Hosting](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-9147ff) ![Made%20with](https://img.shields.io/badge/made%20with-HTML%20%7C%20CSS%20%7C%20JS-e63946) ![Season](https://img.shields.io/badge/season-Christmas%20%F0%9F%8E%84-e63946)
 
-A personal website for the streamer **Kinder Twitch** — I know it's still November, but it's the last day, so I'm just getting started with Christmas! Rebuilt from the original Google Sites page, but better, and already covered in Christmas decorations: falling snow, twinkling Christmas lights, candy-cane stripes, and gift boxes.
+The official **live updates** website of the streamer **KinderGames** — stream schedule, socials, funny clips and news, updated live from GitHub. I know it's still November, but it's the last day, so I'm just getting started with Christmas! Rebuilt from the original Google Sites page, but better, and already covered in Christmas decorations: falling snow, twinkling Christmas lights, candy-cane stripes, and gift boxes.
 
 **👉 Visit the live site: https://kindergames509-stack.github.io/kinderrtwitch-site/**
 
@@ -28,7 +28,7 @@ A personal website for the streamer **Kinder Twitch** — I know it's still Nove
 
 ## 🔗 Socials
 
-- **Twitch:** [Kinder Twitch](https://www.twitch.tv/kinder_games871)
+- **Twitch:** [KinderGames](https://www.twitch.tv/kinder_games871)
 - **Discord user:** `kinder_games871`
 - **Discord server:** Kinder's Server
 
