@@ -119,7 +119,7 @@ if (!reduceMotion) {
   }, { passive: true });
 }
 
-const NEXT_STREAM = null;
+const NEXT_STREAM = new Date(Date.now() + 5 * 60 * 1000);
 const PLAYLIST_ID = "PLGrESoBDleEY";
 
 let userInteracted = false;
