@@ -29,12 +29,12 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v12 — all systems running ✅";
+  versionStamp.textContent = "site v13 — all systems running ✅";
 }
 
 window.addEventListener("error", (event) => {
   if (versionStamp) {
-    versionStamp.textContent = "site v12 — ERROR: " + event.message;
+    versionStamp.textContent = "site v13 — ERROR: " + event.message;
   }
 });
 
@@ -100,17 +100,19 @@ if (effectsBtn) {
   });
 }
 
-toggle.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-});
+if (toggle && navLinks) {
+  toggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
 
-navLinks.addEventListener("click", (event) => {
-  if (event.target.tagName === "A") {
-    navLinks.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  }
-});
+  navLinks.addEventListener("click", (event) => {
+    if (event.target.tagName === "A") {
+      navLinks.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
 
 document.querySelectorAll("[data-discord-user]").forEach((el) => {
   el.setAttribute("title", "Discord user: kinder_games871 — copy this username into Discord to add me");
@@ -313,7 +315,7 @@ function scheduleLoop() {
   loopTimer = setTimeout(scheduleLoop, loopMs - 100);
 }
 
-jingleBtn.addEventListener("click", () => {
+if (jingleBtn) jingleBtn.addEventListener("click", () => {
   jingleOn = !jingleOn;
   jingleBtn.textContent = jingleOn ? "🔔" : "🔕";
   jingleBtn.setAttribute("aria-pressed", String(jingleOn));

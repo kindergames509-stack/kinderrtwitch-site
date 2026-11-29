@@ -1,4 +1,4 @@
-const CACHE = "kinderrtwitch-v9";
+const CACHE = "kinderrtwitch-v10";
 const ASSETS = [
   "./",
   "./index.html",
