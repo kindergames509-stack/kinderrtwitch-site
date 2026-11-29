@@ -1,5 +1,10 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("effects") === "off";
 
+const versionStamp = document.getElementById("site-version");
+if (versionStamp) {
+  versionStamp.textContent = "site v8 — all systems running ✅";
+}
+
 const toggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 
