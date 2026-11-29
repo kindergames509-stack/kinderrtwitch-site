@@ -171,7 +171,7 @@ if (countdownText) {
     countdownText.textContent = ".............";
     if (musicWrap) {
       musicWrap.hidden = false;
-      setMusicTitle("🎵 Pre-show music \u2014 preview the playlist");
+      setMusicTitle("♫ Pre-show music \u2014 preview the playlist");
     }
   } else {
     setMusicTitle("🔊 Stream starting soon \u2014 pre-show music");
