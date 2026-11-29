@@ -219,6 +219,12 @@ a:hover {
   color: var(--text-dim);
   font-size: 1.3rem;
   font-style: italic;
+  margin-bottom: 10px;
+}
+
+.hero-note {
+  color: var(--text-dim);
+  font-size: 1.02rem;
   margin-bottom: 28px;
 }
 
