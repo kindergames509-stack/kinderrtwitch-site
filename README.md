@@ -36,6 +36,17 @@ The official **live updates** website of the streamer **KinderGames** — stream
 
 Plain **HTML, CSS and JavaScript** — no frameworks, no build step. The snow and lights are lightweight CSS animations with a few lines of JS.
 
+## 🧪 Testing
+
+Before pushing changes, run the bug checker:
+
+```
+npm install
+npm test
+```
+
+It simulates both pages, clicks through the features and reports PASS/FAIL for every check. All checks must pass before a change goes live.
+
 ## ✏️ How to edit
 
 - **Text, links, schedule** → edit `index.html`

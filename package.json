@@ -1,0 +1,12 @@
+{
+  "name": "kinderrtwitch-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KinderGames live updates website",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
