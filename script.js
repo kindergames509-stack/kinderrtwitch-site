@@ -2,14 +2,21 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v8 — all systems running ✅";
+  versionStamp.textContent = "site v9 — all systems running ✅";
 }
 
 const toggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js")
+    .then((reg) => reg.update().catch(() => {}))
+    .catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (sessionStorage.getItem("sw-reloaded")) return;
+    sessionStorage.setItem("sw-reloaded", "1");
+    location.reload();
+  });
 }
 
 const effectsBtn = document.getElementById("effects-toggle");
