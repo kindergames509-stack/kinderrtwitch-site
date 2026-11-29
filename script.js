@@ -12,7 +12,17 @@ function safeSet(key, value) {
   } catch (err) {}
 }
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || safeGet("effects") === "off";
+const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const savedEffects = safeGet("effects");
+let effectsOn;
+if (savedEffects === "off") {
+  effectsOn = false;
+} else if (savedEffects === "on") {
+  effectsOn = true;
+} else {
+  effectsOn = !prefersReduce;
+}
+const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
@@ -41,12 +51,12 @@ const effectsBtn = document.getElementById("effects-toggle");
 
 function applyEffects(on) {
   document.body.classList.toggle("fx-off", !on);
+  document.body.classList.toggle("fx-on", on);
   if (effectsBtn) {
     effectsBtn.textContent = on ? "✨ Turn off effects" : "❄ Effects are off";
   }
 }
 
-let effectsOn = safeGet("effects") !== "off";
 applyEffects(effectsOn);
 
 if (effectsBtn) {

@@ -866,33 +866,31 @@ body.fx-off .placeholder {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  body:not(.fx-on) .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  .aurora::before,
-  .aurora::after,
-  .card::after,
-  .btn-primary {
+  body:not(.fx-on) .aurora::before,
+  body:not(.fx-on) .aurora::after,
+  body:not(.fx-on) .card::after,
+  body:not(.fx-on) .btn-primary {
     animation: none;
   }
 
-  .hero h1 {
+  body:not(.fx-on) .hero h1 {
     animation: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .snowflake,
-  .bulb,
-  .trail-flake,
-  .live-dot {
+  body:not(.fx-on) .snowflake,
+  body:not(.fx-on) .bulb,
+  body:not(.fx-on) .trail-flake,
+  body:not(.fx-on) .live-dot {
     display: none;
   }
 
-  html {
+  body:not(.fx-on) html {
     scroll-behavior: auto;
   }
 }
