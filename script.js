@@ -14,8 +14,11 @@ function safeSet(key, value) {
 
 const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const savedEffects = safeGet("effects");
+const urlEffectsOff = window.location.hash.indexOf("fx-off") !== -1;
 let effectsOn;
-if (savedEffects === "off") {
+if (urlEffectsOff) {
+  effectsOn = false;
+} else if (savedEffects === "off") {
   effectsOn = false;
 } else if (savedEffects === "on") {
   effectsOn = true;
@@ -26,12 +29,12 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v11 — all systems running ✅";
+  versionStamp.textContent = "site v12 — all systems running ✅";
 }
 
 window.addEventListener("error", (event) => {
   if (versionStamp) {
-    versionStamp.textContent = "site v11 — ERROR: " + event.message;
+    versionStamp.textContent = "site v12 — ERROR: " + event.message;
   }
 });
 
@@ -85,7 +88,15 @@ if (effectsBtn) {
     safeSet("effects", effectsOn ? "on" : "off");
     applyEffects(effectsOn);
     flashOverlay(effectsOn ? "✨ Effects ON" : "❄ Effects OFF");
-    setTimeout(() => location.reload(), 400);
+    setTimeout(() => {
+      if (!effectsOn && window.location.hash.indexOf("fx-off") === -1) {
+        window.location.hash = "fx-off";
+      }
+      if (effectsOn && window.location.hash.indexOf("fx-off") !== -1) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      location.reload();
+    }, 400);
   });
 }
 
