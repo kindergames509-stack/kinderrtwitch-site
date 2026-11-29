@@ -168,12 +168,15 @@ const countdownText = document.getElementById("countdown-text");
 
 if (countdownText) {
   if (!NEXT_STREAM) {
-    countdownText.textContent = ".............";
+    const banner = document.getElementById("countdown");
+    if (banner) banner.hidden = true;
     if (musicWrap) {
       musicWrap.hidden = false;
       setMusicTitle("♫ Pre-show music \u2014 preview the playlist");
     }
   } else {
+    const banner = document.getElementById("countdown");
+    if (banner) banner.hidden = false;
     setMusicTitle("🔊 Stream starting soon \u2014 pre-show music");
     const LIVE_GRACE_MS = 3 * 60 * 60 * 1000;
     const pad = (n) => String(n).padStart(2, "0");
