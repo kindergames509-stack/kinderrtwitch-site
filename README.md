@@ -1,25 +1,45 @@
 # Kinderr Twitch Web 🎄
 
+![Status](https://img.shields.io/badge/status-live-3ec46d) ![Hosting](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-9147ff) ![Made%20with](https://img.shields.io/badge/made%20with-HTML%20%7C%20CSS%20%7C%20JS-e63946) ![Season](https://img.shields.io/badge/season-Christmas%20%F0%9F%8E%84-e63946)
+
 A personal website for the streamer **Kinder Twitch**, rebuilt from the original Google Sites page — but better, and covered in Christmas decorations: falling snow, twinkling Christmas lights, candy-cane stripes, and gift boxes.
 
-## What the site is for
+**👉 Visit the live site: https://kindergames509-stack.github.io/kinderrtwitch-site/**
 
-The site is mainly about Kinder's Twitch channel, and it's used for sharing his socials as well. Visitors can find:
+---
 
-- **Socials** — links to the Twitch channel and Discord (username: `kinder_games871`, server: Kinder's Server)
-- **Stream schedule** — this week's and next week's planned livestream days and times
-- **Info & updates** — news about the website and shout-outs to helpers
-- **Gallery** — placeholder gift boxes ready to be filled with images
+## ✨ What's on the site
 
-## Live site
+| Section | What you'll find |
+| --- | --- |
+| 🏠 **Home** | Welcome banner with the "Merry Christmas!" hero |
+| ℹ️ **Info** | Website news and shout-outs to helpers (like Creepy_Games507) |
+| 📣 **Socials** | Twitch, Discord username (`kinder_games871`) and Discord server |
+| 📅 **Schedule** | This week's and next week's planned livestream days |
+| 🎁 **Gallery** | Gift-box placeholders ready for images |
 
-Hosted free with GitHub Pages:
-**https://kindergames509-stack.github.io/kinderrtwitch-site/**
+## 🎄 Christmas decorations
 
-## Tech
+- ❄️ **Falling snow** across the whole page
+- 💡 **Twinkling Christmas lights** (red & green) hanging over the top of the screen
+- 🍬 **Candy-cane stripes** on the header and footer
+- 🎁 **Gift-box gallery** placeholders
+- Accessibility friendly: all animations switch off automatically for visitors with reduced-motion enabled
 
-Plain HTML, CSS, and a little JavaScript — no frameworks, no build step. The festive touches (falling snow, twinkling Christmas lights) are pure CSS animations with a few lines of JS.
+## 🔗 Socials
 
-## Editing
+- **Twitch:** [Kinder Twitch](https://www.twitch.tv/kindertwitch)
+- **Discord user:** `kinder_games871`
+- **Discord server:** Kinder's Server
 
-To change the content, edit `index.html` (text, links, schedule). Colors and theme live in `styles.css` (look for the `:root` variables at the top). Respect `prefers-reduced-motion` — animations turn off automatically for users who request it.
+## 🛠️ Built with
+
+Plain **HTML, CSS and JavaScript** — no frameworks, no build step. The snow and lights are lightweight CSS animations with a few lines of JS.
+
+## ✏️ How to edit
+
+- **Text, links, schedule** → edit `index.html`
+- **Colors and theme** → edit `styles.css` (the `:root` variables at the top control everything)
+- **Snow, lights, menu** → edit `script.js`
+
+Push to `main` and GitHub Pages redeploys the site automatically in a minute or two.
