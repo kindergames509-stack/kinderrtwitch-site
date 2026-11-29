@@ -34,6 +34,61 @@ body {
   overflow-x: hidden;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.16;
+}
+
+.aurora::before {
+  background: radial-gradient(circle, var(--green) 0%, transparent 65%);
+  top: -18vw;
+  right: -15vw;
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  background: radial-gradient(circle, var(--red) 0%, transparent 65%);
+  bottom: -20vw;
+  left: -12vw;
+  animation: aurora-drift 32s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes aurora-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-6vw, 8vh) scale(1.15); }
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
 a {
   color: var(--green-bright);
   text-decoration: none;
@@ -204,11 +259,16 @@ a:hover {
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4rem);
   margin: 8px 0 16px;
-  background: linear-gradient(90deg, var(--red) 0%, #ff8fa3 48%, var(--green-bright) 100%);
+  background: linear-gradient(90deg, var(--red) 0%, #ff8fa3 25%, var(--green-bright) 50%, #ff8fa3 75%, var(--red) 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: none;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
 }
 
 .accent {
@@ -259,6 +319,12 @@ a:hover {
   background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
   color: #fff;
   box-shadow: 0 6px 18px rgba(230, 57, 70, 0.35);
+  animation: btn-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes btn-glow {
+  0%, 100% { box-shadow: 0 6px 18px rgba(230, 57, 70, 0.35); }
+  50% { box-shadow: 0 6px 30px rgba(230, 57, 70, 0.65); }
 }
 
 .btn-ghost {
@@ -382,11 +448,30 @@ a:hover {
 }
 
 .card {
-  background: var(--card);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 24px;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.1) 50%, transparent 58%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  transform: translateX(130%);
 }
 
 .grid {
@@ -647,6 +732,36 @@ a:hover {
 
   .candy-divider {
     transform: translateY(-28px);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .aurora::before,
+  .aurora::after,
+  .card::after,
+  .btn-primary {
+    animation: none;
+  }
+
+  .hero h1 {
+    animation: none;
   }
 }
 

@@ -21,6 +21,23 @@ document.querySelectorAll("[data-discord-user]").forEach((el) => {
   el.setAttribute("title", "Discord user: kinder_games871 — copy this username into Discord to add me");
 });
 
+const revealTargets = document.querySelectorAll(".section, .timeline-item, .countdown, .clip-card");
+
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealTargets.forEach((el) => el.classList.add("visible"));
+} else {
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((el) => observer.observe(el));
+}
+
 const snowLayer = document.getElementById("snow");
 const flakeChars = ["❄", "❅", "❆", "•"];
 const flakeCount = 70;
