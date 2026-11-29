@@ -1,6 +1,6 @@
 # Kinderr Twitch Web 🎄
 
-A Christmas-themed personal website for the streamer **Kinder Twitch**, rebuilt from the original Google Sites page — but better.
+A personal website for the streamer **Kinder Twitch**, rebuilt from the original Google Sites page — but better, and covered in Christmas decorations: falling snow, twinkling Christmas lights, candy-cane stripes, and gift boxes.
 
 ## What the site is for
 
