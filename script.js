@@ -26,7 +26,7 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v9 — all systems running ✅";
+  versionStamp.textContent = "site v10 — all systems running ✅";
 }
 
 const toggle = document.querySelector(".nav-toggle");
@@ -52,6 +52,12 @@ const effectsBtn = document.getElementById("effects-toggle");
 function applyEffects(on) {
   document.body.classList.toggle("fx-off", !on);
   document.body.classList.toggle("fx-on", on);
+  const snow = document.getElementById("snow");
+  const bulbs = document.querySelector(".bulbs");
+  const trail = document.querySelector(".cursor-trail");
+  [snow, bulbs, trail].forEach((el) => {
+    if (el) el.style.display = on ? "" : "none";
+  });
   if (effectsBtn) {
     effectsBtn.textContent = on ? "✨ Turn off effects" : "❄ Effects are off";
   }
