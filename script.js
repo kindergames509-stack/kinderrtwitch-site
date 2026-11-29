@@ -26,12 +26,12 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v16 — all systems running ✅";
+  versionStamp.textContent = "site v17 — all systems running ✅";
 }
 
 window.addEventListener("error", (event) => {
   if (versionStamp) {
-    versionStamp.textContent = "site v16 — ERROR: " + event.message + " (line " + event.lineno + ")";
+    versionStamp.textContent = "site v17 — ERROR: " + event.message + " (line " + event.lineno + ")";
   }
 });
 
@@ -40,7 +40,7 @@ function safeRun(name, fn) {
     fn();
   } catch (err) {
     if (versionStamp) {
-      versionStamp.textContent = "site v16 — " + name + " failed: " + err.message;
+      versionStamp.textContent = "site v17 — " + name + " failed: " + err.message;
     }
   }
 }
@@ -151,8 +151,13 @@ const NEXT_STREAM = null;
 const PLAYLIST_ID = "PLGrESoBDleEY";
 
 let userInteracted = false;
+let countdownActive = false;
 ["pointerdown", "keydown", "touchstart"].forEach((evt) =>
-  window.addEventListener(evt, () => { userInteracted = true; }, { passive: true })
+  window.addEventListener(evt, () => {
+    if (userInteracted) return;
+    userInteracted = true;
+    if (countdownActive && musicFrame && musicFrame.hidden) loadPlaylistPlayer();
+  }, { passive: true })
 );
 
 const musicWrap = document.getElementById("prestream-music");
@@ -220,6 +225,8 @@ if (countdownText) {
         (days > 0 ? days + "d " : "") +
         pad(hours) + "h " + pad(mins) + "m " + pad(secs) + "s";
       if (musicWrap) musicWrap.hidden = false;
+      countdownActive = true;
+      if (userInteracted) loadPlaylistPlayer();
     }
 
     tickCountdown();
