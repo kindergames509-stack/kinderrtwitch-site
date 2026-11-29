@@ -21,7 +21,7 @@ if (effectsBtn) {
   effectsBtn.addEventListener("click", () => {
     effectsOn = !effectsOn;
     localStorage.setItem("effects", effectsOn ? "on" : "off");
-    applyEffects(effectsOn);
+    location.reload();
   });
 }
 
