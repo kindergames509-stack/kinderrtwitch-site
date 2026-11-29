@@ -142,6 +142,11 @@ let userInteracted = false;
 const musicWrap = document.getElementById("prestream-music");
 const musicBtn = document.getElementById("music-play");
 const musicFrame = document.getElementById("music-frame");
+const musicTitle = document.getElementById("music-title");
+
+function setMusicTitle(text) {
+  if (musicTitle) musicTitle.textContent = text;
+}
 
 function loadPlaylistPlayer() {
   if (!musicFrame.hidden) return;
@@ -164,8 +169,12 @@ const countdownText = document.getElementById("countdown-text");
 if (countdownText) {
   if (!NEXT_STREAM) {
     countdownText.textContent = ".............";
-    if (musicWrap) musicWrap.hidden = true;
+    if (musicWrap) {
+      musicWrap.hidden = false;
+      setMusicTitle("🎵 Pre-show music \u2014 preview the playlist");
+    }
   } else {
+    setMusicTitle("🔊 Stream starting soon \u2014 pre-show music");
     const LIVE_GRACE_MS = 3 * 60 * 60 * 1000;
     const pad = (n) => String(n).padStart(2, "0");
 
