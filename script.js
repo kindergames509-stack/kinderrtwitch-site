@@ -29,14 +29,24 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v13 — all systems running ✅";
+  versionStamp.textContent = "site v14 — all systems running ✅";
 }
 
 window.addEventListener("error", (event) => {
   if (versionStamp) {
-    versionStamp.textContent = "site v13 — ERROR: " + event.message;
+    versionStamp.textContent = "site v14 — ERROR: " + event.message + " (line " + event.lineno + ")";
   }
 });
+
+function safeRun(name, fn) {
+  try {
+    fn();
+  } catch (err) {
+    if (versionStamp) {
+      versionStamp.textContent = "site v14 — " + name + " failed: " + err.message;
+    }
+  }
+}
 
 function flashOverlay(text) {
   const flash = document.createElement("div");
@@ -100,6 +110,7 @@ if (effectsBtn) {
   });
 }
 
+safeRun("menu", () => {
 if (toggle && navLinks) {
   toggle.addEventListener("click", () => {
     const open = navLinks.classList.toggle("open");
@@ -113,6 +124,7 @@ if (toggle && navLinks) {
     }
   });
 }
+});
 
 document.querySelectorAll("[data-discord-user]").forEach((el) => {
   el.setAttribute("title", "Discord user: kinder_games871 — copy this username into Discord to add me");
@@ -139,6 +151,7 @@ const snowLayer = document.getElementById("snow");
 const flakeChars = ["❄", "❅", "❆", "•"];
 const flakeCount = 70;
 
+safeRun("snow", () => {
 if (!reduceMotion) for (let i = 0; i < flakeCount; i++) {
   const flake = document.createElement("span");
   flake.className = "snowflake";
@@ -162,6 +175,7 @@ if (!reduceMotion) for (let i = 0; i < bulbCount; i++) {
   bulb.style.animationDelay = (i % 5) * 0.32 + "s";
   bulbs.appendChild(bulb);
 }
+});
 
 const trailLayer = document.createElement("div");
 trailLayer.className = "cursor-trail";
@@ -315,6 +329,7 @@ function scheduleLoop() {
   loopTimer = setTimeout(scheduleLoop, loopMs - 100);
 }
 
+safeRun("jingle", () => {
 if (jingleBtn) jingleBtn.addEventListener("click", () => {
   jingleOn = !jingleOn;
   jingleBtn.textContent = jingleOn ? "🔔" : "🔕";
@@ -340,4 +355,5 @@ if (jingleBtn) jingleBtn.addEventListener("click", () => {
       masterGain = null;
     }
   }
+});
 });
