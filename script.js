@@ -1,3 +1,5 @@
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("effects") === "off";
+
 const toggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 
@@ -85,8 +87,6 @@ for (let i = 0; i < bulbCount; i++) {
   bulb.style.animationDelay = (i % 5) * 0.32 + "s";
   bulbs.appendChild(bulb);
 }
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("effects") === "off";
 
 const trailLayer = document.createElement("div");
 trailLayer.className = "cursor-trail";
