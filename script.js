@@ -14,11 +14,8 @@ function safeSet(key, value) {
 
 const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const savedEffects = safeGet("effects");
-const urlEffectsOff = window.location.hash.indexOf("fx-off") !== -1;
 let effectsOn;
-if (urlEffectsOff) {
-  effectsOn = false;
-} else if (savedEffects === "off") {
+if (savedEffects === "off") {
   effectsOn = false;
 } else if (savedEffects === "on") {
   effectsOn = true;
@@ -29,12 +26,12 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v15 — all systems running ✅";
+  versionStamp.textContent = "site v16 — all systems running ✅";
 }
 
 window.addEventListener("error", (event) => {
   if (versionStamp) {
-    versionStamp.textContent = "site v15 — ERROR: " + event.message + " (line " + event.lineno + ")";
+    versionStamp.textContent = "site v16 — ERROR: " + event.message + " (line " + event.lineno + ")";
   }
 });
 
@@ -43,57 +40,14 @@ function safeRun(name, fn) {
     fn();
   } catch (err) {
     if (versionStamp) {
-      versionStamp.textContent = "site v15 — " + name + " failed: " + err.message;
+      versionStamp.textContent = "site v16 — " + name + " failed: " + err.message;
     }
   }
 }
 
-function flashOverlay(text) {
-  const flash = document.createElement("div");
-  flash.textContent = text;
-  flash.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:rgba(13,27,46,0.95);color:#fff;font-weight:700;font-size:1.1rem;padding:16px 26px;border-radius:14px;pointer-events:none;";
-  document.body.appendChild(flash);
-  setTimeout(() => flash.remove(), 1200);
-}
 
 const toggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
-
-const effectsBtn = document.getElementById("effects-toggle");
-
-function applyEffects(on) {
-  document.body.classList.toggle("fx-off", !on);
-  document.body.classList.toggle("fx-on", on);
-  const snow = document.getElementById("snow");
-  const bulbs = document.querySelector(".bulbs");
-  const trail = document.querySelector(".cursor-trail");
-  [snow, bulbs, trail].forEach((el) => {
-    if (el) el.style.display = on ? "" : "none";
-  });
-  if (effectsBtn) {
-    effectsBtn.textContent = on ? "✨ Turn off effects" : "❄ Effects are off";
-  }
-}
-
-applyEffects(effectsOn);
-
-if (effectsBtn) {
-  effectsBtn.addEventListener("click", () => {
-    effectsOn = !effectsOn;
-    safeSet("effects", effectsOn ? "on" : "off");
-    applyEffects(effectsOn);
-    flashOverlay(effectsOn ? "✨ Effects ON" : "❄ Effects OFF");
-    setTimeout(() => {
-      if (!effectsOn && window.location.hash.indexOf("fx-off") === -1) {
-        window.location.hash = "fx-off";
-      }
-      if (effectsOn && window.location.hash.indexOf("fx-off") !== -1) {
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
-      location.reload();
-    }, 400);
-  });
-}
 
 safeRun("menu", () => {
 if (toggle && navLinks) {

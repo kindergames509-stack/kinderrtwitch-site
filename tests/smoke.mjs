@@ -71,7 +71,6 @@ function runPage(page) {
         check("lights spawned", d.querySelectorAll(".bulb").length === 44, d.querySelectorAll(".bulb").length + "/44");
         check("music preview visible", !d.getElementById("prestream-music").hidden);
         check("countdown hidden when idle", d.getElementById("countdown").hidden);
-        check("effects button ready", (d.getElementById("effects-toggle").textContent || "").includes("Turn off effects"));
         const reveals = d.querySelectorAll(".reveal");
         const visible = d.querySelectorAll(".reveal.visible");
         check("sections revealed", visible.length === reveals.length, visible.length + "/" + reveals.length);
