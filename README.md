@@ -28,7 +28,7 @@ A personal website for the streamer **Kinder Twitch**, rebuilt from the original
 
 ## 🔗 Socials
 
-- **Twitch:** [Kinder Twitch](https://www.twitch.tv/kindertwitch)
+- **Twitch:** [Kinder Twitch](https://www.twitch.tv/kinder_games871)
 - **Discord user:** `kinder_games871`
 - **Discord server:** Kinder's Server
 
