@@ -1,0 +1,50 @@
+name: Stream status
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stream-status
+  cancel-in-progress: true
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Twitch live status and update badge
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: |
+          if [ -z "$TWITCH_CLIENT_ID" ] || [ -z "$TWITCH_CLIENT_SECRET" ]; then
+            echo "Twitch secrets not set — skipping badge update"
+            exit 0
+          fi
+          TOKEN=$(curl -s -X POST "https://id.twitch.tv/oauth2/token?client_id=$TWITCH_CLIENT_ID&client_secret=$TWITCH_CLIENT_SECRET&grant_type=client_credentials" | jq -r '.access_token // empty')
+          if [ -z "$TOKEN" ]; then
+            echo "Could not get Twitch token"
+            exit 0
+          fi
+          LIVE=$(curl -s -H "Client-Id: $TWITCH_CLIENT_ID" -H "Authorization: Bearer $TOKEN" "https://api.twitch.tv/helix/streams?user_login=kinder_games871" | jq '(.data | length) > 0')
+          if [ "$LIVE" = "true" ]; then
+            BADGE='![Stream status](https://img.shields.io/badge/stream-LIVE-3ec46d)'
+          else
+            BADGE='![Stream status](https://img.shields.io/badge/stream-offline-d63031)'
+          fi
+          sed -i "s|^!\[Stream status\](.*)|$BADGE|" README.md
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Update stream status badge"
+            git push
+          fi
