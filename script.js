@@ -26,7 +26,21 @@ const reduceMotion = !effectsOn;
 
 const versionStamp = document.getElementById("site-version");
 if (versionStamp) {
-  versionStamp.textContent = "site v10 — all systems running ✅";
+  versionStamp.textContent = "site v11 — all systems running ✅";
+}
+
+window.addEventListener("error", (event) => {
+  if (versionStamp) {
+    versionStamp.textContent = "site v11 — ERROR: " + event.message;
+  }
+});
+
+function flashOverlay(text) {
+  const flash = document.createElement("div");
+  flash.textContent = text;
+  flash.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:rgba(13,27,46,0.95);color:#fff;font-weight:700;font-size:1.1rem;padding:16px 26px;border-radius:14px;pointer-events:none;";
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 1200);
 }
 
 const toggle = document.querySelector(".nav-toggle");
@@ -70,7 +84,8 @@ if (effectsBtn) {
     effectsOn = !effectsOn;
     safeSet("effects", effectsOn ? "on" : "off");
     applyEffects(effectsOn);
-    location.reload();
+    flashOverlay(effectsOn ? "✨ Effects ON" : "❄ Effects OFF");
+    setTimeout(() => location.reload(), 400);
   });
 }
 
